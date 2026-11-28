@@ -101,6 +101,10 @@ export default async function CandidatePage(
 
   if (!candidate) notFound();
 
+  const profileBackground = ["blue", "gold", "pink"].includes(candidate.theme_color ?? "")
+    ? candidate.profile_bg_url
+    : null;
+
   const rank = await getCandidateRank(candidate.view_count);
 
   const facts = [
@@ -153,7 +157,15 @@ export default async function CandidatePage(
 
       {/* ============================ HERO ============================ */}
       <section id="asosiy" className="relative overflow-hidden scroll-mt-24">
-        <div className="yw-hero-bg" aria-hidden />
+        {profileBackground ? (
+          <div
+            className="absolute inset-0 pointer-events-none bg-cover bg-bottom bg-no-repeat"
+            style={{ backgroundImage: `linear-gradient(to bottom, transparent 75%, var(--yw-bg, #f4f0ea)), url(${JSON.stringify(profileBackground)})` }}
+            aria-hidden
+          />
+        ) : (
+          <div className="yw-hero-bg" aria-hidden />
+        )}
 
         <div className="yw-container relative">
           <div className="grid items-end gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)_186px] lg:gap-10">

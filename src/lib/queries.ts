@@ -37,6 +37,8 @@ export type SearchResult = {
 
 export type CandidateProfile =
   Database["public"]["Tables"]["candidates"]["Row"] & {
+    theme_color?: string | null;
+    profile_bg_url?: string | null;
     region: Region | null;
     primary_category: Category | null;
     categories: Category[];
