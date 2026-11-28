@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { JetBrains_Mono } from "next/font/google";
 import {
   ArrowUpRight,
   Award,
@@ -19,6 +20,7 @@ import {
 import { ProfileNav } from "@/components/candidate/profile-nav";
 import { VideoButton } from "@/components/candidate/video-button";
 import { ViewTracker } from "@/components/candidate/view-tracker";
+import { VipThemeSetter } from "@/components/candidate/vip-theme";
 import { Reveal } from "@/components/reveal";
 import { SOCIAL_LABELS, socialIcon } from "@/components/social-icons";
 import { Eyebrow, SectionHeading } from "@/components/ui";
@@ -27,6 +29,27 @@ import { getCandidateBySlug, getCandidateRank, getPublishedSlugs } from "@/lib/q
 import { siteConfig } from "@/lib/site";
 
 export const revalidate = 300;
+
+/** VIP dizayn shrifti (faqat VIP dizaynli profil sahifasida ishlatiladi). */
+const vipMono = JetBrains_Mono({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+  preload: false,
+});
+
+const VIP_THEMES = new Set(["navy", "pink", "gold"]);
+
+/**
+ * VIP profil tanlagan dizayn. VIP bo'lmasa, oddiy dizayn tanlangan bo'lsa yoki
+ * hisob muddati tugagan (muzlatilgan) bo'lsa — null, ya'ni saytning odatiy dizayni.
+ */
+function vipThemeOf(candidate: unknown): string | null {
+  const c = candidate as { is_vip?: boolean; vip_theme?: string; vip_until?: string | null };
+  if (!c.is_vip || !c.vip_theme || !VIP_THEMES.has(c.vip_theme)) return null;
+  if (!c.vip_until || new Date(c.vip_until).getTime() <= Date.now()) return null;
+  return c.vip_theme;
+}
 
 export async function generateStaticParams() {
   const slugs = await getPublishedSlugs();
@@ -101,10 +124,6 @@ export default async function CandidatePage(
 
   if (!candidate) notFound();
 
-  const profileBackground = ["blue", "gold", "pink"].includes(candidate.theme_color ?? "")
-    ? candidate.profile_bg_url
-    : null;
-
   const rank = await getCandidateRank(candidate.view_count);
 
   const facts = [
@@ -147,8 +166,22 @@ export default async function CandidatePage(
     award: candidate.achievements.map((item) => item.title),
   };
 
+  const vipTheme = vipThemeOf(candidate);
+  const profileBackground = !vipTheme && ["blue", "gold", "pink"].includes(candidate.theme_color ?? "")
+    ? candidate.profile_bg_url
+    : null;
+
   return (
-    <article>
+    <article data-vip-theme={vipTheme ?? undefined}>
+      {vipTheme ? (
+        <style
+          // Butun sahifa (sarlavha, futer ham) Monospace shriftda — globals.css dagi VIP qoidalari.
+          dangerouslySetInnerHTML={{
+            __html: `html:is([data-vip-theme],:has([data-vip-theme])){--yw-vip-mono:${vipMono.style.fontFamily};}`,
+          }}
+        />
+      ) : null}
+      {vipTheme ? <VipThemeSetter theme={vipTheme} /> : null}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

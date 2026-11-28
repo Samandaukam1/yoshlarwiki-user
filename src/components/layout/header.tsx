@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { BottomNav } from "./bottom-nav";
 import { Logo } from "./logo";
 import { SearchDialog } from "./search-dialog";
+import { KirishIcon } from "@/components/kabinet-icon";
 import { ThemeToggle } from "@/components/theme";
 import { navigation } from "@/lib/site";
 
@@ -94,6 +95,17 @@ export function Header() {
             >
               <Search className="size-[19px]" strokeWidth={1.9} />
             </button>
+
+            {/* Nomzod kabineti: telefonda — belgi, kompyuterda — «Kirish» tugmasi. */}
+            <Link
+              href="/kirish"
+              aria-label="Kirish"
+              aria-current={isActive(pathname, "/kirish") || isActive(pathname, "/kabinet") ? "page" : undefined}
+              className="group ml-0.5 inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-2.5 text-[13.5px] font-semibold text-accent-fg shadow-yw-sm transition-[background-color,transform] hover:bg-accent-hover active:scale-[0.97] sm:px-4 lg:h-10 lg:px-5"
+            >
+              <KirishIcon className="size-[18px] transition-transform group-hover:translate-x-0.5" />
+              <span className="hidden sm:inline">Kirish</span>
+            </Link>
           </div>
         </div>
       </header>

@@ -987,3 +987,185 @@ body {
     animation: none;
   }
 }
+
+/* Kabinet: fonsiz rasm ostidagi shaxmat fon */
+.yw-checker {
+  background-color: var(--yw-surface-2);
+  background-image:
+    linear-gradient(45deg, var(--yw-line) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--yw-line) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--yw-line) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--yw-line) 75%);
+  background-size: 18px 18px;
+  background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+}
+
+/* ==========================================================================
+   VIP profil dizaynlari — faqat shu profil sahifasi ochilganda butun sayt
+   (sarlavha, menyu, futer ham) tanlangan ranglarda va Monospace shriftda.
+   Sahifada <article data-vip-theme="navy|pink|gold"> bo'lsa (yoki <html> da shu atribut) ishga tushadi.
+   Har bir dizayn kunduzgi va tungi rejimga moslashadi (kecha/kunduz tugmasi).
+   ========================================================================== */
+
+/* ---------- To'q ko'k (navy) ---------- */
+html:not([data-theme="dark"]):is([data-vip-theme="navy"], :has([data-vip-theme="navy"])) {
+  --yw-bg: #eef2fb;
+  --yw-bg-subtle: #e6ecf8;
+  --yw-surface: #f8faff;
+  --yw-surface-2: #edf1fa;
+  --yw-surface-hover: #e3e9f7;
+  --yw-line: #d3dcf0;
+  --yw-line-strong: #b8c5e3;
+  --yw-text: #0a1838;
+  --yw-text-2: #3d4c72;
+  --yw-text-3: #6a789c;
+  --yw-accent: #14307a;
+  --yw-accent-hover: #0f2662;
+  --yw-accent-fg: #ffffff;
+  --yw-accent-text: #1a3a91;
+  --yw-accent-soft: #dde5f7;
+  --yw-accent-soft-fg: #14307a;
+  --yw-accent-ring: rgb(20 48 122 / 0.35);
+  --yw-hero-glow: radial-gradient(60% 55% at 50% 42%, rgb(20 48 122 / 0.08), transparent 70%);
+  --yw-hero-grid: rgb(20 48 122 / 0.06);
+  --yw-ghost-card: #e2e8f6;
+  --yw-dock-bg: rgb(248 250 255 / 0.85);
+  --yw-dock-line: rgb(20 48 122 / 0.1);
+}
+html[data-theme="dark"]:is([data-vip-theme="navy"], :has([data-vip-theme="navy"])) {
+  --yw-bg: #071027;
+  --yw-bg-subtle: #091431;
+  --yw-surface: #0c1838;
+  --yw-surface-2: #111f45;
+  --yw-surface-hover: #152652;
+  --yw-line: #1c2d5c;
+  --yw-line-strong: #2a3f78;
+  --yw-text: #eef3ff;
+  --yw-text-2: #a9b8de;
+  --yw-text-3: #7486b5;
+  --yw-accent: #4f86ff;
+  --yw-accent-hover: #6c9bff;
+  --yw-accent-fg: #ffffff;
+  --yw-accent-text: #7ea6ff;
+  --yw-accent-soft: #14275a;
+  --yw-accent-soft-fg: #9dbcff;
+  --yw-accent-ring: rgb(79 134 255 / 0.45);
+  --yw-hero-glow: radial-gradient(60% 55% at 50% 40%, rgb(79 134 255 / 0.18), transparent 72%);
+  --yw-hero-grid: rgb(158 188 255 / 0.06);
+  --yw-ghost-card: #0e1b40;
+  --yw-dock-bg: rgb(9 20 49 / 0.82);
+  --yw-dock-line: rgb(158 188 255 / 0.1);
+}
+
+/* ---------- To'q pushti (pink) ---------- */
+html:not([data-theme="dark"]):is([data-vip-theme="pink"], :has([data-vip-theme="pink"])) {
+  --yw-bg: #fcf0f5;
+  --yw-bg-subtle: #f9e7ef;
+  --yw-surface: #fffafc;
+  --yw-surface-2: #fbeef4;
+  --yw-surface-hover: #f7e3ec;
+  --yw-line: #f0d2e0;
+  --yw-line-strong: #e4b5ca;
+  --yw-text: #3a0820;
+  --yw-text-2: #7a3a59;
+  --yw-text-3: #a06d86;
+  --yw-accent: #ad1457;
+  --yw-accent-hover: #920f49;
+  --yw-accent-fg: #ffffff;
+  --yw-accent-text: #ad1457;
+  --yw-accent-soft: #f8dce9;
+  --yw-accent-soft-fg: #9c0f4e;
+  --yw-accent-ring: rgb(173 20 87 / 0.35);
+  --yw-hero-glow: radial-gradient(60% 55% at 50% 42%, rgb(173 20 87 / 0.08), transparent 70%);
+  --yw-hero-grid: rgb(173 20 87 / 0.06);
+  --yw-ghost-card: #f6e0ea;
+  --yw-dock-bg: rgb(255 250 252 / 0.85);
+  --yw-dock-line: rgb(173 20 87 / 0.1);
+}
+html[data-theme="dark"]:is([data-vip-theme="pink"], :has([data-vip-theme="pink"])) {
+  --yw-bg: #1f0616;
+  --yw-bg-subtle: #25081b;
+  --yw-surface: #2c0a20;
+  --yw-surface-2: #370d29;
+  --yw-surface-hover: #411131;
+  --yw-line: #511840;
+  --yw-line-strong: #6e2357;
+  --yw-text: #fff0f7;
+  --yw-text-2: #f0b3d0;
+  --yw-text-3: #bd7f9e;
+  --yw-accent: #ff3d97;
+  --yw-accent-hover: #ff5fab;
+  --yw-accent-fg: #1f0616;
+  --yw-accent-text: #ff6fb0;
+  --yw-accent-soft: #4a1035;
+  --yw-accent-soft-fg: #ff9cc9;
+  --yw-accent-ring: rgb(255 61 151 / 0.45);
+  --yw-hero-glow: radial-gradient(60% 55% at 50% 40%, rgb(255 61 151 / 0.2), transparent 72%);
+  --yw-hero-grid: rgb(255 156 201 / 0.06);
+  --yw-ghost-card: #330c26;
+  --yw-dock-bg: rgb(37 8 27 / 0.84);
+  --yw-dock-line: rgb(255 156 201 / 0.12);
+}
+
+/* ---------- Gold ---------- */
+html:not([data-theme="dark"]):is([data-vip-theme="gold"], :has([data-vip-theme="gold"])) {
+  --yw-bg: #fbf6e9;
+  --yw-bg-subtle: #f7f0dc;
+  --yw-surface: #fffcf3;
+  --yw-surface-2: #f9f2e0;
+  --yw-surface-hover: #f4ebd2;
+  --yw-line: #ebdfbd;
+  --yw-line-strong: #dcc995;
+  --yw-text: #2b2108;
+  --yw-text-2: #6b5a2c;
+  --yw-text-3: #998757;
+  --yw-accent: #9a7412;
+  --yw-accent-hover: #80600d;
+  --yw-accent-fg: #ffffff;
+  --yw-accent-text: #8a680f;
+  --yw-accent-soft: #f3e7c3;
+  --yw-accent-soft-fg: #7a5c0b;
+  --yw-accent-ring: rgb(154 116 18 / 0.35);
+  --yw-hero-glow: radial-gradient(60% 55% at 50% 42%, rgb(201 162 39 / 0.12), transparent 70%);
+  --yw-hero-grid: rgb(154 116 18 / 0.07);
+  --yw-ghost-card: #f2e8cc;
+  --yw-dock-bg: rgb(255 252 243 / 0.86);
+  --yw-dock-line: rgb(154 116 18 / 0.12);
+}
+html[data-theme="dark"]:is([data-vip-theme="gold"], :has([data-vip-theme="gold"])) {
+  --yw-bg: #120e05;
+  --yw-bg-subtle: #171208;
+  --yw-surface: #1d170a;
+  --yw-surface-2: #251d0d;
+  --yw-surface-hover: #2d2410;
+  --yw-line: #3a2f15;
+  --yw-line-strong: #54441e;
+  --yw-text: #fbf4e0;
+  --yw-text-2: #d8c690;
+  --yw-text-3: #a39364;
+  --yw-accent: #e0b43a;
+  --yw-accent-hover: #ecc65a;
+  --yw-accent-fg: #1a1404;
+  --yw-accent-text: #f0c75a;
+  --yw-accent-soft: #3a2e10;
+  --yw-accent-soft-fg: #f3d27a;
+  --yw-accent-ring: rgb(224 180 58 / 0.45);
+  --yw-hero-glow: radial-gradient(60% 55% at 50% 40%, rgb(224 180 58 / 0.16), transparent 72%);
+  --yw-hero-grid: rgb(240 199 90 / 0.06);
+  --yw-ghost-card: #211a0b;
+  --yw-dock-bg: rgb(23 18 8 / 0.84);
+  --yw-dock-line: rgb(240 199 90 / 0.12);
+}
+
+/* Monospace — butun sahifa matni */
+html:is([data-vip-theme], :has([data-vip-theme])) body,
+html:is([data-vip-theme], :has([data-vip-theme])) body * {
+  font-family: var(--yw-vip-mono, ui-monospace), ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+html:is([data-vip-theme], :has([data-vip-theme])) body {
+  letter-spacing: -0.01em;
+}
+html:is([data-vip-theme], :has([data-vip-theme])) ::selection {
+  background: var(--yw-accent);
+  color: var(--yw-accent-fg);
+}
