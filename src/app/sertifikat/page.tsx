@@ -16,6 +16,11 @@ export const metadata: Metadata = {
 const TYPES = [
   {
     icon: Award,
+    title: "Volyontyorlik sertifikati",
+    text: "YoshlarWiki loyihasidagi ijtimoiy va volyontyorlik faoliyati uchun beriladi.",
+  },
+  {
+    icon: Award,
     title: "Mualliflik sertifikati",
     text: "Ensiklopediyaga maqola va materiallar taqdim etgan, ochiq bilimlar bazasini boyitgan mualliflarga beriladi.",
   },

@@ -11,7 +11,7 @@ import { supabase } from "./supabase/server";
  * sababli ro'yxatni "terib" chiqib bo'lmaydi.
  */
 
-export type CertificateType = "mualliflik" | "azolik";
+export type CertificateType = "mualliflik" | "azolik" | "volyontyorlik";
 
 export type PublicCertificate = {
   code: string;
@@ -49,6 +49,7 @@ export const DEFAULT_CERTIFICATE_SETTINGS: CertificateSettings = {
 export const CERTIFICATE_LABELS: Record<CertificateType, string> = {
   mualliflik: "Mualliflik sertifikati",
   azolik: "Aʼzolik sertifikati",
+  volyontyorlik: "Volyontyorlik sertifikati",
 };
 
 /** YW-2026-00001 */

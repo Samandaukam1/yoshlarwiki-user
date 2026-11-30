@@ -918,7 +918,7 @@ export type Database = {
         | "rad_etildi"
         | "nomzodga_aylantirildi"
       candidate_status: "draft" | "published" | "archived"
-      certificate_type: "mualliflik" | "azolik"
+      certificate_type: "mualliflik" | "azolik" | "volyontyorlik"
       education_level:
         | "orta"
         | "orta_maxsus"
@@ -1067,7 +1067,7 @@ export const Constants = {
         "nomzodga_aylantirildi",
       ],
       candidate_status: ["draft", "published", "archived"],
-      certificate_type: ["mualliflik", "azolik"],
+      certificate_type: ["mualliflik", "azolik", "volyontyorlik"],
       education_level: [
         "orta",
         "orta_maxsus",

@@ -3,6 +3,7 @@ import "server-only";
 import { ImageResponse } from "next/og";
 import { PDFDocument } from "pdf-lib";
 import sharp from "sharp";
+import { renderVolunteerPdf, renderVolunteerImage } from "./volunteer";
 
 import {
   inkStamp,
@@ -45,6 +46,7 @@ const FONTS: Record<PublicCertificate["type"], FontKey[]> = {
     "montserratItalic",
     "script",
   ],
+  volyontyorlik: [],
   azolik: ["inter400", "inter500", "inter600", "inter700", "inter800", "script"],
 };
 
@@ -60,6 +62,7 @@ const SEAL_SIZE = 640;
 /* Siyoh ranglari: mualliflik — klassik ko'k-binafsha muhr siyohi, a'zolik — brend ko'ki. */
 const SEALS: Record<PublicCertificate["type"], { color: string; font: FontKey; family: string; seed: number }> = {
   mualliflik: { color: "#22389a", font: "montserrat800", family: "Montserrat", seed: 20261004 },
+  volyontyorlik: { color: "#003b12", font: "montserrat800", family: "Montserrat", seed: 20261130 },
   azolik: { color: "#0a49d6", font: "inter800", family: "Inter", seed: 5000427 },
 };
 
@@ -178,6 +181,7 @@ export async function renderCertificateImage(
   settings: CertificateSettings,
   options?: RenderOptions,
 ): Promise<Buffer> {
+  if (cert.type === "volyontyorlik") return renderVolunteerImage(cert);
   const png = await renderPng(cert, settings, 1.6, options);
   return sharp(png).jpeg({ quality: 90, mozjpeg: true }).toBuffer();
 }
@@ -188,6 +192,7 @@ export async function renderCertificatePdf(
   settings: CertificateSettings,
   options?: RenderOptions,
 ): Promise<Uint8Array> {
+  if (cert.type === "volyontyorlik") return renderVolunteerPdf(cert);
   const png = await renderPng(cert, settings, 2.6, options);
   const jpeg = await sharp(png).jpeg({ quality: 93, mozjpeg: true, chromaSubsampling: "4:4:4" }).toBuffer();
 

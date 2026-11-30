@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
   // o'qiladi. Ular serverless funksiyaga albatta qo'shilishi uchun.
   outputFileTracingIncludes: {
     "/sertifikat/**": [
+      "./assets/certificates/**/*",
       "./assets/fonts/**/*",
       "./public/assets/brand/png/certificate-logo.png",
       "./public/assets/brand/signature/**/*",
