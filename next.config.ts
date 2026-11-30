@@ -43,6 +43,14 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      {
+        source: "/hamkor/:slug",
+        destination: "https://yoshlarwiki-admin.vercel.app/hamkor/:slug",
+      },
+    ];
+  },
   async redirects() {
     return [
       { source: "/ariza-topshirish", destination: "/ariza", permanent: true },
