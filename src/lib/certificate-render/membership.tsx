@@ -305,7 +305,7 @@ export function MembershipCertificate(props: MembershipProps) {
               justifyContent: "center",
               marginTop: 16,
               fontWeight: 600,
-              fontSize: 13.5,
+              fontSize: (props.title?.length ?? 0) > 400 ? 8 : (props.title?.length ?? 0) > 220 ? 10 : (props.title?.length ?? 0) > 110 ? 12 : 13.5,
               lineHeight: 1.4,
               color: "#ffffff",
               maxWidth: 268,

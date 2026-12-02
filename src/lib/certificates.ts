@@ -71,7 +71,14 @@ export async function getCertificate(rawCode: string): Promise<PublicCertificate
 
   const { data, error } = await supabase.rpc("get_certificate", { p_code: code });
   if (error || !data) return null;
-  return data as unknown as PublicCertificate;
+  const certificate = data as unknown as PublicCertificate;
+  if (certificate.candidate) {
+    const {data:profile,error:profileError} = await supabase.from("candidates")
+      .select("activity_field,title").eq("slug",certificate.candidate.slug).eq("status","published").maybeSingle();
+    if (profileError) throw new Error("Sertifikat uchun profil maʼlumotlarini yuklab boʻlmadi.");
+    if (profile) certificate.candidate.title = profile.activity_field?.trim() || profile.title || null;
+  }
+  return certificate;
 }
 
 export async function getCertificateSettings(): Promise<CertificateSettings> {
