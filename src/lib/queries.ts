@@ -1,3 +1,4 @@
+import type { VipStatus } from "./vip";
 import { supabase } from "./supabase/server";
 import type { Database } from "./supabase/database.types";
 
@@ -12,7 +13,7 @@ export type PublicStats = {
   approved_applications: number;
 };
 
-export type CandidateCard = {
+export type CandidateCard = VipStatus & {
   id: string;
   slug: string;
   full_name: string;
@@ -37,6 +38,8 @@ export type SearchResult = {
 
 export type CandidateProfile =
   Database["public"]["Tables"]["candidates"]["Row"] & {
+    is_vip?: boolean;
+    vip_until?: string | null;
     theme_color?: string | null;
     profile_bg_url?: string | null;
     region: Region | null;
@@ -119,7 +122,8 @@ export async function searchCandidates(
   if (error || !data) {
     return { total: 0, limit, offset, items: [] };
   }
-  return data as unknown as SearchResult;
+  const result = data as unknown as SearchResult;
+  return { ...result, items: await withVipStatus(result.items) };
 }
 
 /**
@@ -154,7 +158,7 @@ export async function quickSearch(query: string) {
   if (error || !data) {
     return { candidates: [], categories: [] };
   }
-  return data as unknown as {
+  const result = data as unknown as {
     candidates: {
       slug: string;
       full_name: string;
@@ -163,6 +167,17 @@ export async function quickSearch(query: string) {
     }[];
     categories: { slug: string; name: string; icon: string }[];
   };
+  return { ...result, candidates: await withVipStatus(result.candidates) };
+}
+
+/** RPC search results omit VIP columns; enrich in one public, RLS-filtered query. */
+async function withVipStatus<T extends { slug: string }>(items: T[]): Promise<(T & VipStatus)[]> {
+  if (!items.length) return [];
+  const { data, error } = await supabase.from("candidates")
+    .select("slug,is_vip,vip_until").in("slug", items.map(item => item.slug)).eq("status", "published");
+  if (error) return items.map(item => ({ ...item, is_vip: false, vip_until: null }));
+  const statuses = new Map((data as unknown as ({slug:string} & VipStatus)[]).map(row => [row.slug,row]));
+  return items.map(item => ({ ...item, is_vip: statuses.get(item.slug)?.is_vip ?? false, vip_until: statuses.get(item.slug)?.vip_until ?? null }));
 }
 
 export async function getCandidateBySlug(

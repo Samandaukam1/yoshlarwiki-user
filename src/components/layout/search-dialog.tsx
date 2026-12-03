@@ -6,10 +6,14 @@ import { useRouter } from "next/navigation";
 import { Loader2, Search, X } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 
+import { VipBadge } from "@/components/candidate/vip-badge";
+import { hasActiveVip } from "@/lib/vip";
 import { CategoryIcon } from "@/components/ui";
 
 type QuickResults = {
   candidates: {
+    is_vip?: boolean;
+    vip_until?: string | null;
     slug: string;
     full_name: string;
     title: string | null;
@@ -237,7 +241,7 @@ export function SearchDialog({
                               />
                             ) : null}
                           </span>
-                          <span className="min-w-0">
+                          <span className="min-w-0 flex-1">
                             <span className="block truncate text-[14px] font-semibold text-ink">
                               {item.full_name}
                             </span>
@@ -247,6 +251,7 @@ export function SearchDialog({
                               </span>
                             ) : null}
                           </span>
+                          {hasActiveVip(item) ? <VipBadge /> : null}
                         </Link>
                       </li>
                     ))}

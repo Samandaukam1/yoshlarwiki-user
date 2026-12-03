@@ -20,6 +20,8 @@ import {
 import { ProfileNav } from "@/components/candidate/profile-nav";
 import { VideoButton } from "@/components/candidate/video-button";
 import { ViewTracker } from "@/components/candidate/view-tracker";
+import { VipBadge } from "@/components/candidate/vip-badge";
+import { hasActiveVip } from "@/lib/vip";
 import { VipThemeSetter } from "@/components/candidate/vip-theme";
 import { Reveal } from "@/components/reveal";
 import { SOCIAL_LABELS, socialIcon } from "@/components/social-icons";
@@ -46,8 +48,7 @@ const VIP_THEMES = new Set(["navy", "pink", "gold"]);
  */
 function vipThemeOf(candidate: unknown): string | null {
   const c = candidate as { is_vip?: boolean; vip_theme?: string; vip_until?: string | null };
-  if (!c.is_vip || !c.vip_theme || !VIP_THEMES.has(c.vip_theme)) return null;
-  if (!c.vip_until || new Date(c.vip_until).getTime() <= Date.now()) return null;
+  if (!hasActiveVip(c) || !c.vip_theme || !VIP_THEMES.has(c.vip_theme)) return null;
   return c.vip_theme;
 }
 
@@ -229,6 +230,7 @@ export default async function CandidatePage(
                     </>
                   ) : null}
                 </Link>
+                {hasActiveVip(candidate) ? <VipBadge /> : null}
               </div>
 
               <h1
