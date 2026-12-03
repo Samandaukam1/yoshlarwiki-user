@@ -4,21 +4,21 @@ import { revalidatePath } from "next/cache";
 
 import { kabinetApi, sessionToken, type KabinetProfile } from "@/lib/kabinet";
 
-export type SaveResult = { ok: boolean; message: string; auth?: boolean };
+export type SaveResult = { ok: boolean; message: string; warning?: boolean; auth?: boolean };
 
 /** Profilni saqlash: saytdagi profil va Telegram post avtomatik yangilanadi. */
 export async function saveProfileAction(profile: KabinetProfile): Promise<SaveResult> {
   const token = await sessionToken();
   if (!token) return { ok: false, message: "Sessiya tugagan. Qaytadan kiring.", auth: false };
 
-  const res = await kabinetApi<{ message: string; slug?: string }>("save", { profile }, token);
+  const res = await kabinetApi<{ message: string; warning?: boolean; slug?: string }>("save", { profile }, token);
   if (!res.ok) return { ok: false, message: res.message, auth: res.auth };
 
   if (res.slug) revalidatePath(`/yoshlar/${res.slug}`);
   revalidatePath("/yoshlar");
   revalidatePath("/");
   revalidatePath("/kabinet");
-  return { ok: true, message: res.message };
+  return { ok: true, message: res.message, warning: "warning" in res && res.warning === true };
 }
 
 export async function photoUploadAction(
@@ -55,5 +55,5 @@ export async function themeAction(theme: string): Promise<SaveResult> {
   if (!res.ok) return { ok: false, message: res.message, auth: res.auth };
   if (res.slug) revalidatePath(`/yoshlar/${res.slug}`);
   revalidatePath("/kabinet");
-  return { ok: true, message: res.message };
+  return { ok: true, message: res.message, warning: "warning" in res && res.warning === true };
 }

@@ -110,7 +110,7 @@ export function KabinetEditor({ data }: { data: KabinetView }) {
         window.location.href = "/kirish";
         return;
       }
-      setFeedback({ tone: res.ok ? "success" : "error", text: res.message });
+      setFeedback({ tone: res.ok && !res.warning ? "success" : "error", text: res.message });
       if (res.ok) setDirty(false);
     });
   };
