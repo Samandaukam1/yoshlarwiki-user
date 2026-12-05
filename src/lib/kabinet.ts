@@ -15,7 +15,7 @@ const ADMIN_URL = (
   (process.env.NODE_ENV === "production" ? "https://yoshlarwiki-admin.vercel.app" : "http://localhost:3001")
 ).replace(/\/+$/, "");
 
-export type KabinetEducation = { institution: string; degree: string; start_year: string; end_year: string };
+export type KabinetEducation = { institution: string; degree: string; start_year: string; end_year: string; study_status?: ""|"studying"|"graduated" };
 export type KabinetExperience = { year_label: string; title: string; description: string };
 export type KabinetAchievement = { title: string; year: string; description: string };
 export type KabinetProject = { title: string; url: string; description: string };

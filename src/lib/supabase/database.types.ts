@@ -14,6 +14,159 @@ export type Database = {
   }
   public: {
     Tables: {
+      content_views: {
+        Row: {
+          article_id: number
+          visitor_hash: string
+          viewed_on: string
+        }
+        Insert: {
+          article_id?: number
+          visitor_hash?: string
+          viewed_on?: string
+        }
+        Update: {
+          article_id?: number
+          visitor_hash?: string
+          viewed_on?: string
+        }
+        Relationships: []
+      }
+      profile_revisions: {
+        Row: {
+          id: number
+          candidate_id: string
+          snapshot: Json
+          reason: string
+          created_at: string
+        }
+        Insert: {
+          id?: number
+          candidate_id?: string
+          snapshot?: Json
+          reason?: string
+          created_at?: string
+        }
+        Update: {
+          id?: number
+          candidate_id?: string
+          snapshot?: Json
+          reason?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
+      member_notifications: {
+        Row: {
+          id: number
+          member_id: string
+          kind: string
+          title: string
+          href: string | null
+          dedupe_key: string | null
+          created_at: string
+          read_at: string | null
+        }
+        Insert: {
+          id?: number
+          member_id?: string
+          kind?: string
+          title?: string
+          href?: string | null
+          dedupe_key?: string | null
+          created_at?: string
+          read_at?: string | null
+        }
+        Update: {
+          id?: number
+          member_id?: string
+          kind?: string
+          title?: string
+          href?: string | null
+          dedupe_key?: string | null
+          created_at?: string
+          read_at?: string | null
+        }
+        Relationships: []
+      }
+      member_likes: {
+        Row: {
+          id: number
+          member_id: string
+          profile_id: string | null
+          article_id: number | null
+          created_at: string
+        }
+        Insert: {
+          id?: number
+          member_id?: string
+          profile_id?: string | null
+          article_id?: number | null
+          created_at?: string
+        }
+        Update: {
+          id?: number
+          member_id?: string
+          profile_id?: string | null
+          article_id?: number | null
+          created_at?: string
+        }
+        Relationships: []
+      }
+      articles: {
+        Row: {
+          author_name: string
+          author_portrait_url: string | null
+          author_slug: string | null
+          id: number
+          author_id: string
+          title: string
+          summary: string
+          body: string
+          image_url: string | null
+          status: string
+          rejection_reason: string | null
+          view_count: number
+          created_at: string
+          updated_at: string
+          published_at: string | null
+        }
+        Insert: {
+          author_name?: string
+          author_portrait_url?: string | null
+          author_slug?: string | null
+          id?: number
+          author_id?: string
+          title?: string
+          summary?: string
+          body?: string
+          image_url?: string | null
+          status?: string
+          rejection_reason?: string | null
+          view_count?: number
+          created_at?: string
+          updated_at?: string
+          published_at?: string | null
+        }
+        Update: {
+          author_name?: string
+          author_portrait_url?: string | null
+          author_slug?: string | null
+          id?: number
+          author_id?: string
+          title?: string
+          summary?: string
+          body?: string
+          image_url?: string | null
+          status?: string
+          rejection_reason?: string | null
+          view_count?: number
+          created_at?: string
+          updated_at?: string
+          published_at?: string | null
+        }
+        Relationships: []
+      }
       admin_users: {
         Row: {
           created_at: string
@@ -481,6 +634,11 @@ export type Database = {
       }
       candidates: {
         Row: {
+          is_vip: boolean
+          vip_until: string | null
+          vip_theme: string
+          vip_started_at: string | null
+          last_self_edit_at: string | null
           about: string | null
           activity_field: string | null
           birth_date: string | null
@@ -519,6 +677,11 @@ export type Database = {
           years_experience: number | null
         }
         Insert: {
+          is_vip?: boolean
+          vip_until?: string | null
+          vip_theme?: string
+          vip_started_at?: string | null
+          last_self_edit_at?: string | null
           about?: string | null
           activity_field?: string | null
           birth_date?: string | null
@@ -557,6 +720,11 @@ export type Database = {
           years_experience?: number | null
         }
         Update: {
+          is_vip?: boolean
+          vip_until?: string | null
+          vip_theme?: string
+          vip_started_at?: string | null
+          last_self_edit_at?: string | null
           about?: string | null
           activity_field?: string | null
           birth_date?: string | null
@@ -855,6 +1023,11 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      article_like_counts:{Args:{p_ids:number[]};Returns:Json}
+      member_claim_edit: { Args: {p_member:string}; Returns: string }
+      article_view: { Args: {p_article:number;p_visitor:string}; Returns: undefined }
+      member_toggle_like: { Args: {p_member:string;p_profile?:string;p_article?:number}; Returns: Json }
+      membership_maintenance: { Args: Record<PropertyKey, never>; Returns: undefined }
       build_search_query: { Args: { p_query: string }; Returns: unknown }
       can_write: { Args: never; Returns: boolean }
       convert_application_to_candidate: {

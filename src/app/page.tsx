@@ -14,7 +14,7 @@ import {
   searchCandidates,
 } from "@/lib/queries";
 
-export const revalidate = 300;
+export const revalidate = 60;
 
 export default async function HomePage() {
   const [people, categories, stats, featured] = await Promise.all([

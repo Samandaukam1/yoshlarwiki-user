@@ -7,11 +7,11 @@ import { kabinetApi, sessionToken, type KabinetProfile } from "@/lib/kabinet";
 export type SaveResult = { ok: boolean; message: string; warning?: boolean; auth?: boolean };
 
 /** Profilni saqlash: saytdagi profil va Telegram post avtomatik yangilanadi. */
-export async function saveProfileAction(profile: KabinetProfile): Promise<SaveResult> {
+export async function saveProfileAction(profile: KabinetProfile, stagedPhoto?:{path:string;whitePath:string}): Promise<SaveResult> {
   const token = await sessionToken();
   if (!token) return { ok: false, message: "Sessiya tugagan. Qaytadan kiring.", auth: false };
 
-  const res = await kabinetApi<{ message: string; warning?: boolean; slug?: string }>("save", { profile }, token);
+  const res = await kabinetApi<{ message: string; warning?: boolean; slug?: string }>("save", { profile:{...profile,staged_photo:stagedPhoto} }, token);
   if (!res.ok) return { ok: false, message: res.message, auth: res.auth };
 
   if (res.slug) revalidatePath(`/yoshlar/${res.slug}`);

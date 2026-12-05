@@ -13,7 +13,7 @@ const INPUT =
 
 const initial: LoginState = { status: "idle", message: "" };
 
-export function LoginForm() {
+export function LoginForm({contact}:{contact?:string}) {
   const [state, action, pending] = useActionState(loginAction, initial);
   const [show, setShow] = useState(false);
   const ids = { login: useId(), password: useId() };
@@ -33,6 +33,7 @@ export function LoginForm() {
         </p>
       ) : null}
 
+      {state.status==="error" && /muzlat|muddati/.test(state.message) && contact ? <a href={contact} target="_blank" rel="noopener noreferrer" className="mb-5 block text-sm font-semibold text-accent-text">Administratorga murojaat qilish</a>:null}
       <div className="space-y-5">
         <div>
           <label htmlFor={ids.login} className={LABEL}>

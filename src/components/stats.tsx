@@ -68,7 +68,9 @@ export function StatsBar({
     >
       <dl className="grid grid-cols-2 gap-px sm:grid-cols-6 lg:grid-cols-5">
         {STAT_ITEMS.map((item, index) => {
-          const stat = formatStat(stats[item.key]);
+          const stat = item.key === "candidates"
+            ? { value: stats.candidates, suffix: "" }
+            : formatStat(stats[item.key]);
           return (
             <div
               key={item.key}
@@ -99,7 +101,9 @@ export function StatsList({ stats }: { stats: PublicStats }) {
     <div className="yw-glass overflow-hidden rounded-[20px]">
       <ul>
         {STAT_ITEMS.map((item, index) => {
-          const stat = formatStat(stats[item.key]);
+          const stat = item.key === "candidates"
+            ? { value: stats.candidates, suffix: "" }
+            : formatStat(stats[item.key]);
           return (
           <li key={item.key}>
             <Link

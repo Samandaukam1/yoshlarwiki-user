@@ -1,5 +1,4 @@
 import { getPublicSetting } from "./queries";
-import { siteConfig } from "./site";
 import { supabase } from "./supabase/server";
 
 /**
@@ -96,17 +95,9 @@ export function formatIssuedOn(isoDate: string): string {
   return `${day}.${month}.${year}`;
 }
 
-/**
- * Sertifikatning ochiq tekshirish havolasi (QR kod shu yerga olib boradi).
- * Production'da muhit o'zgaruvchisi yo'q bo'lsa ham hech qachon localhost
- * bosilib qolmasligi uchun asosiy domenga qaytadi.
- */
+/** Sertifikat QR havolasi har doim asosiy domenni ochadi. */
 export function certificateUrl(code: string): string {
-  const base =
-    process.env.NODE_ENV === "production" && /localhost|127\.0\.0\.1/.test(siteConfig.url)
-      ? `https://${siteConfig.domain}`
-      : siteConfig.url.replace(/\/+$/, "");
-  return `${base}/sertifikat/${code}`;
+  return `https://yoshlarwiki.uz/sertifikat/${encodeURIComponent(code)}`;
 }
 
 export function certificateFileName(cert: Pick<PublicCertificate, "code">, ext: "pdf" | "jpg") {

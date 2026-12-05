@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { House, Info, LayoutGrid, Plus, Trophy, Users, type LucideIcon } from "lucide-react";
+import { House, Info, BookOpen, LayoutGrid, Plus, Trophy, Users, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
 type DockItem = {
@@ -11,12 +11,13 @@ type DockItem = {
   icon: LucideIcon;
 };
 
-/* Yorliqlar 5 ta ustunga sig'ishi uchun qisqa shaklda. */
+/* Yorliqlar 6 ta ustunga sig'ishi uchun qisqa shaklda. */
 const ITEMS: DockItem[] = [
   { href: "/", label: "Asosiy", icon: House },
   { href: "/kategoriyalar", label: "Kategoriya", icon: LayoutGrid },
   { href: "/yoshlar", label: "Yoshlar", icon: Users },
   { href: "/reyting", label: "Reyting", icon: Trophy },
+  { href: "/maqolalar", label: "Maqolalar", icon: BookOpen },
   { href: "/biz-haqimizda", label: "InfoWiki", icon: Info },
 ];
 
@@ -86,7 +87,7 @@ export function BottomNav() {
   }, []);
 
   const activeIndex = ITEMS.findIndex((item) => isActive(pathname, item.href));
-  const onApplyPage = isActive(pathname, "/ariza");
+  const onApplyPage = ["/ariza","/kabinet","/kirish"].some(path=>isActive(pathname,path));
   const hidden = typing ? "pointer-events-none translate-y-[140%] opacity-0" : "translate-y-0 opacity-100";
 
   return (
@@ -120,11 +121,11 @@ export function BottomNav() {
         style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 10px)" }}
       >
         <div className="yw-dock mx-auto max-w-[440px] rounded-[24px] p-1.5">
-          <ul className="relative grid grid-cols-5">
+          <ul className="relative grid grid-cols-6">
             {/* Suzuvchi faol belgi */}
             <li
               aria-hidden
-              className="yw-dock-indicator pointer-events-none absolute inset-y-0 left-0 w-1/5"
+              className="yw-dock-indicator pointer-events-none absolute inset-y-0 left-0 w-1/6"
               style={{
                 transform: `translateX(${Math.max(activeIndex, 0) * 100}%)`,
                 opacity: activeIndex >= 0 ? 1 : 0,

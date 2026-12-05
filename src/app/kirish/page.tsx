@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
+import { getPublicSetting } from "@/lib/queries";
 import { LoginForm } from "./login-form";
 import { Eyebrow } from "@/components/ui";
 import { currentKabinet } from "@/lib/kabinet";
@@ -18,6 +19,9 @@ export default async function KirishPage() {
   // Allaqachon kirgan bo'lsa — to'g'ri kabinetga.
   if (await currentKabinet()) redirect("/kabinet");
 
+  const contacts=await getPublicSetting<{telegram?:string}>("contacts");
+  const telegram=contacts?.telegram||"";
+  const contact=/^https:\/\/t\.me\//.test(telegram)?telegram:/^@?[A-Za-z][A-Za-z0-9_]{4,31}$/.test(telegram)?`https://t.me/${telegram.replace(/^@/,"")}`:"";
   return (
     <div className="relative overflow-hidden">
       <div className="yw-apply-bg" aria-hidden />
@@ -40,7 +44,7 @@ export default async function KirishPage() {
           </div>
 
           <div style={{ animationDelay: "300ms" }} className="yw-enter mt-8">
-            <LoginForm />
+            <LoginForm contact={contact}/>
           </div>
         </div>
       </div>

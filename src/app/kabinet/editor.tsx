@@ -23,8 +23,7 @@ import {
 import { createClient } from "@supabase/supabase-js";
 import { useEffect, useRef, useState, useTransition } from "react";
 
-import { photoConfirmAction, photoUploadAction, saveProfileAction, themeAction } from "./actions";
-import { logoutAction } from "../kirish/actions";
+import { photoUploadAction, saveProfileAction, themeAction } from "./actions";
 import { KabinetIcon } from "@/components/kabinet-icon";
 import { Eyebrow } from "@/components/ui";
 import type { KabinetProfile, KabinetView } from "@/lib/kabinet";
@@ -78,7 +77,8 @@ function Left({ until }: { until: string }) {
 /* Asosiy komponent                                                   */
 /* ------------------------------------------------------------------ */
 
-export function KabinetEditor({ data }: { data: KabinetView }) {
+export function KabinetEditor({ data,onSaved }: { data: KabinetView;onSaved?:(message:string)=>void }) {
+  const [stagedPhoto,setStagedPhoto]=useState<{path:string;whitePath:string}|undefined>();
   const [p, setP] = useState<KabinetProfile>(data.profile);
   const [dirty, setDirty] = useState(false);
   const [feedback, setFeedback] = useState<Feedback>(null);
@@ -105,13 +105,13 @@ export function KabinetEditor({ data }: { data: KabinetView }) {
     }
     setFeedback(null);
     startSave(async () => {
-      const res = await saveProfileAction(p);
+      const res = await saveProfileAction(p,stagedPhoto);
       if (res.auth === false) {
         window.location.href = "/kirish";
         return;
       }
       setFeedback({ tone: res.ok && !res.warning ? "success" : "error", text: res.message });
-      if (res.ok) setDirty(false);
+      if (res.ok) {setDirty(false);onSaved?.(res.message);}
     });
   };
 
@@ -140,14 +140,7 @@ export function KabinetEditor({ data }: { data: KabinetView }) {
           >
             <ExternalLink className="size-4" /> Profilni koʻrish
           </a>
-          <form action={logoutAction}>
-            <button
-              type="submit"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-[10px] px-4 text-[14px] font-semibold text-ink-2 transition-colors hover:bg-surface-hover hover:text-ink"
-            >
-              <LogOut className="size-4" /> Chiqish
-            </button>
-          </form>
+
         </div>
       </div>
 
@@ -182,13 +175,7 @@ export function KabinetEditor({ data }: { data: KabinetView }) {
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
         <div className="grid min-w-0 content-start gap-6">
-          <DesignPicker
-            isVip={data.isVip}
-            initial={data.vipTheme}
-            slug={data.slug}
-            photo={data.portraitUrl}
-            name={data.profile.full_name}
-          />
+
 
           {/* Asosiy */}
           <Section icon={UserRound} title="Asosiy maʼlumot">
@@ -255,6 +242,7 @@ export function KabinetEditor({ data }: { data: KabinetView }) {
                   <Field label="Yoʻnalish / daraja" className="sm:col-span-2">
                     <input value={x.degree} onChange={(e) => u({ degree: e.target.value })} className={INPUT} />
                   </Field>
+                  <Field label="Taʼlim holati" className="sm:col-span-2"><select value={x.study_status||""} onChange={e=>u({study_status:e.target.value as ""|"studying"|"graduated"})} className={INPUT}><option value="">Holati nomaʼlum</option><option value="studying">Hozir oʻqimoqda</option><option value="graduated">Oʻqishni tugatgan</option></select></Field>
                   <Field label="Boshlagan yili">
                     <YearInput value={x.start_year} onChange={(v) => u({ start_year: v })} />
                   </Field>
@@ -363,7 +351,7 @@ export function KabinetEditor({ data }: { data: KabinetView }) {
 
         {/* O'ng ustun: rasm */}
         <aside className="grid content-start gap-6">
-          <PhotoCard slug={data.slug} initial={data.portraitUrl} name={data.profile.full_name} />
+          <PhotoCard slug={data.slug} initial={data.portraitUrl} name={data.profile.full_name} onStage={photo=>{setStagedPhoto(photo);setDirty(true);}} />
           <div className="rounded-card border border-line bg-surface p-5 text-[13px] leading-relaxed text-ink-2">
             <p className="flex items-center gap-2 font-semibold text-ink">
               <KabinetIcon className="size-[18px] text-accent-text" /> Eslatma
@@ -456,7 +444,7 @@ function MiniProfile({ c, photo, name, mono, mode }: { c: Palette; photo: string
   );
 }
 
-function DesignPicker({
+export function DesignPicker({
   isVip,
   initial,
   slug,
@@ -557,7 +545,7 @@ function DesignPicker({
 /* Rasm                                                               */
 /* ------------------------------------------------------------------ */
 
-function PhotoCard({ slug, initial, name }: { slug: string; initial: string | null; name: string }) {
+function PhotoCard({ slug, initial, name,onStage }: { slug: string; initial: string | null; name: string;onStage:(photo:{path:string;whitePath:string})=>void }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [photo, setPhoto] = useState(initial);
   const [status, setStatus] = useState("");
@@ -598,10 +586,9 @@ function PhotoCard({ slug, initial, name }: { slug: string; initial: string | nu
       const processed = await processPortrait(file, { removeBackground: true, quality: "fast", onStatus: setStatus });
       setStatus("Yuklanmoqda…");
       const [portraitPath, whitePath] = await Promise.all([send(processed.cutout, "portrait"), send(processed.white, "white")]);
-      setStatus("Profil va post yangilanmoqda…");
-      const res = await photoConfirmAction(portraitPath, whitePath, slug);
-      setFeedback({ tone: res.ok ? "success" : "error", text: res.message });
-      if (res.ok && res.photoUrl) setPhoto(res.photoUrl);
+      onStage({path:portraitPath,whitePath});
+      setPhoto(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/portraits/${portraitPath}`);
+      setFeedback({tone:"success",text:"Rasm tayyor. Profil maʼlumotlari bilan birga «Saqlash» tugmasini bosing."});
     } catch (e) {
       setFeedback({ tone: "error", text: e instanceof Error ? e.message : "Rasm yuklanmadi." });
     } finally {

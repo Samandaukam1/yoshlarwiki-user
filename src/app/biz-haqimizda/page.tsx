@@ -119,6 +119,7 @@ export default async function AboutPage() {
                   {about.fee_title}
                 </h2>
 
+                {about.fee_discount_enabled && Number(about.fee_original_amount)>Number(about.fee_amount) ? <p className="mt-4 text-lg text-ink-3"><del>{formatAmount(about.fee_original_amount)} {about.fee_currency}</del></p> : null}
                 {amount ? (
                   <p className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                     <span className="text-[38px] font-extrabold leading-none tracking-[-0.035em] text-accent-text tabular-nums lg:text-[44px]">

@@ -17,3 +17,9 @@ export function competitionRanks(values: number[]): number[] {
   });
   return ranks;
 }
+
+/** User-facing timestamps are always shown in Asia/Tashkent. */
+export function formatMemberDate(value:string|null|undefined):string {
+ if(!value)return "—";const date=new Date(value);if(!Number.isFinite(date.getTime()))return "—";
+ return new Intl.DateTimeFormat("uz-UZ",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"Asia/Tashkent"}).format(date);
+}

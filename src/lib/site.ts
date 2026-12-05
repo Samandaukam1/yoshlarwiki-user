@@ -14,6 +14,7 @@ export const navigation = [
   { label: "Kategoriyalar", href: "/kategoriyalar" },
   { label: "Yoshlar", href: "/yoshlar" },
   { label: "Reyting", href: "/reyting" },
+  { label: "Maqolalar", href: "/maqolalar" },
   { label: "Ariza topshirish", href: "/ariza" },
   { label: "Biz haqimizda", href: "/biz-haqimizda" },
 ] as const;
@@ -22,6 +23,7 @@ export const footerLinks = [
   { label: "Kategoriyalar", href: "/kategoriyalar" },
   { label: "Yoshlar", href: "/yoshlar" },
   { label: "Reyting", href: "/reyting" },
+  { label: "Maqolalar", href: "/maqolalar" },
   { label: "Sertifikatni tekshirish", href: "/sertifikat" },
   { label: "Ariza topshirish", href: "/ariza" },
   { label: "Biz haqimizda", href: "/biz-haqimizda" },

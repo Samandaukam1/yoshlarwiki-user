@@ -81,7 +81,7 @@ export function CandidateCard({
       className="yw-glass yw-glass-hover group flex h-full flex-col overflow-hidden rounded-[22px]"
     >
       <div className="relative aspect-[4/5] overflow-hidden">
-        {hasActiveVip(candidate) ? <div className="absolute right-3 top-3 z-10"><VipBadge /></div> : null}
+        {hasActiveVip(candidate) ? <div className="absolute right-3 top-3 z-10"><VipBadge compact /></div> : null}
         {candidate.portrait_url ? (
           <Image
             src={candidate.portrait_url}

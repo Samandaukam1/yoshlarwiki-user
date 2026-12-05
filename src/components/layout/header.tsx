@@ -19,6 +19,8 @@ function isActive(pathname: string, href: string) {
 
 export function Header() {
   const pathname = usePathname();
+  const [member,setMember]=useState<{name:string;photo:string|null}|null>(null);
+  useEffect(()=>{let live=true;fetch("/api/member",{cache:"no-store"}).then(r=>r.json()).then(value=>{if(live)setMember(value);}).catch(()=>{});return()=>{live=false};},[pathname]);
   const [searchOpen, setSearchOpen] = useState(false);
 
   // "/" tugmasi bilan qidiruvni ochish.
@@ -56,7 +58,7 @@ export function Header() {
 
           <nav
             aria-label="Asosiy menyu"
-            className="ml-auto hidden lg:flex lg:items-center lg:gap-5 xl:gap-8"
+            className="ml-auto hidden lg:flex lg:items-center lg:gap-3 xl:gap-6"
           >
             {navigation.map((item) => {
               const active = isActive(pathname, item.href);
@@ -65,7 +67,7 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative py-1 text-[14px] transition-colors ${
+                  className={`relative whitespace-nowrap py-1 text-[14px] transition-colors ${
                     active
                       ? "font-semibold text-accent-text"
                       : "font-medium text-ink hover:text-accent-text"
@@ -98,13 +100,13 @@ export function Header() {
 
             {/* Nomzod kabineti: telefonda — belgi, kompyuterda — «Kirish» tugmasi. */}
             <Link
-              href="/kirish"
-              aria-label="Kirish"
+              href={member?"/kabinet":"/kirish"}
+              aria-label={member?"Shaxsiy kabinet":"Kirish"}
               aria-current={isActive(pathname, "/kirish") || isActive(pathname, "/kabinet") ? "page" : undefined}
               className="group ml-0.5 inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-2.5 text-[13.5px] font-semibold text-accent-fg shadow-yw-sm transition-[background-color,transform] hover:bg-accent-hover active:scale-[0.97] sm:px-4 lg:h-10 lg:px-5"
             >
-              <KirishIcon className="size-[18px] transition-transform group-hover:translate-x-0.5" />
-              <span className="hidden sm:inline">Kirish</span>
+              {member?.photo?<img src={member.photo} alt="" className="size-7 rounded-full object-cover"/>:<KirishIcon className="size-[18px]"/>}
+              <span className={member?"max-w-[100px] truncate":"hidden sm:inline"}>{member?member.name.split(" ")[0]:"Kirish"}</span>
             </Link>
           </div>
         </div>

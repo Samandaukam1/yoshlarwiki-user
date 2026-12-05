@@ -1,3 +1,6 @@
+import { getArticles } from "@/lib/articles";
+import { ArticleCard } from "@/components/community/article-card";
+import { LikeButton } from "@/components/community/like";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -30,7 +33,7 @@ import { formatNumber } from "@/lib/format";
 import { getCandidateBySlug, getCandidateRank, getPublishedSlugs } from "@/lib/queries";
 import { siteConfig } from "@/lib/site";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 /** VIP dizayn shrifti (faqat VIP dizaynli profil sahifasida ishlatiladi). */
 const vipMono = JetBrains_Mono({
@@ -167,6 +170,7 @@ export default async function CandidatePage(
     award: candidate.achievements.map((item) => item.title),
   };
 
+  const articles=await getArticles(candidate.id);
   const vipTheme = vipThemeOf(candidate);
   const profileBackground = !vipTheme && ["blue", "gold", "pink"].includes(candidate.theme_color ?? "")
     ? candidate.profile_bg_url
@@ -188,6 +192,7 @@ export default async function CandidatePage(
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <ViewTracker slug={candidate.slug} />
+      <div className="yw-container pt-3"><LikeButton target="profile" id={candidate.id}/></div>
 
       {/* ============================ HERO ============================ */}
       <section id="asosiy" className="relative overflow-hidden scroll-mt-24">
@@ -630,6 +635,7 @@ export default async function CandidatePage(
           <ChevronRight className="size-4" />
         </Link>
       </div>
+      {articles.length?<section className="yw-container py-10"><h2 className="mb-5 text-2xl font-bold">Muallif maqolalari</h2><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{articles.map(a=><ArticleCard key={a.id} article={a}/>)}</div></section>:null}
     </article>
   );
 }
