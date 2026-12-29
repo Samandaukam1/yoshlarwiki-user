@@ -2,9 +2,15 @@
 
 Public YoshlarWiki application.
 
-- Production: https://yoshlarwiki-user.vercel.app
+- Production: https://yoshlarwiki.uz
 - Repository: https://github.com/Samandaukam1/yoshlarwiki-user
 - Deployment: every push to `main` triggers a Vercel production deployment.
+
+Search metadata, structured data, sitemap and robots use the canonical domain
+`https://yoshlarwiki.uz` from `src/lib/site.ts`, including on Vercel previews.
+After deploying branding changes, request indexing of the home page in Google
+Search Console. Google chooses the displayed site name and favicon; updates
+require recrawling and may take several days to several weeks.
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 

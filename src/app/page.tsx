@@ -7,6 +7,7 @@ import { HeroMarquee } from "@/components/home/hero-marquee";
 import { Reveal } from "@/components/reveal";
 import { StatsBar, StatsList } from "@/components/stats";
 import { ButtonLink, Eyebrow, SectionHeading } from "@/components/ui";
+import { siteConfig } from "@/lib/site";
 import {
   getCategories,
   getMarqueeCandidates,
@@ -15,6 +16,29 @@ import {
 } from "@/lib/queries";
 
 export const revalidate = 60;
+
+const siteIdentity = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteConfig.url}/#website`,
+      url: siteConfig.url,
+      name: siteConfig.name,
+      alternateName: ["YoshlarWiki", siteConfig.domain],
+      description: siteConfig.description,
+      inLanguage: "uz",
+      publisher: { "@id": `${siteConfig.url}/#organization` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteConfig.url}/#organization`,
+      url: siteConfig.url,
+      name: siteConfig.name,
+      logo: `${siteConfig.url}/assets/brand/png/logo-mark-512.png`,
+    },
+  ],
+};
 
 export default async function HomePage() {
   const [people, categories, stats, featured] = await Promise.all([
@@ -28,6 +52,12 @@ export default async function HomePage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(siteIdentity).replace(/</g, "\\u003c"),
+        }}
+      />
       <Ambient />
 
       {/* ============================ HERO ============================ */}

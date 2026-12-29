@@ -1,11 +1,12 @@
 export const siteConfig = {
-  name: "YoshlarWiki",
+  name: "Yoshlarwiki ensiklopediyasi",
   domain: "yoshlarwiki.uz",
-  title: "YoshlarWiki — Yoshlar ensiklopediyasi",
+  title: "Yoshlarwiki ensiklopediyasi",
   description:
-    "Iqtidorli, faol va tashabbuskor yoshlar haqidagi maʼlumotlarni bir joyda jamlaymiz va dunyoga tanitamiz.",
+    "O‘zbekistondagi faol va yetakchi yoshlarni birlashtiruvchi raqamli ensiklopedik sahifa",
   locale: "uz_UZ",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // Qidiruv tizimlariga doim asosiy domenni beramiz, Vercel preview manzilini emas.
+  url: "https://yoshlarwiki.uz",
   adminUrl: process.env.NEXT_PUBLIC_ADMIN_URL ?? "http://localhost:3001",
 } as const;
 
